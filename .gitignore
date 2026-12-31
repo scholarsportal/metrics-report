@@ -40,3 +40,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Angular build output (previously committed; now built in CI)
+/docs
+/browser
+/server
