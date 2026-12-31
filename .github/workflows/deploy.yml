@@ -1,0 +1,46 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npx ng build --base-href /metrics-report/
+
+      - name: Add Pages support files
+        run: |
+          set -euo pipefail
+          out=dist/metrics-app/browser
+          test -f "$out/index.html"
+          touch "$out/.nojekyll"
+          cp "$out/index.html" "$out/404.html"
+
+      - name: Deploy to gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx angular-cli-ghpages \
+            --dir=dist/metrics-app/browser \
+            --no-silent \
+            --message="Deploy ${GITHUB_SHA} [skip ci]"

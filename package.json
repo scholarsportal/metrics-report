@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:metrics-app": "node dist/metrics-app/server/server.mjs"
+    "serve:ssr:metrics-app": "node dist/metrics-app/server/server.mjs",
+    "build:pages": "ng build --base-href /metrics-report/"
   },
   "private": true,
   "dependencies": {
