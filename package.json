@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:metrics-app": "node dist/metrics-app/server/server.mjs",
-    "build:pages": "ng build --base-href /metrics-report/"
+    "build:pages": "ng build --base-href /metrics-report/",
+    "deploy:pages": "npm run build:pages && angular-cli-ghpages --dir=dist/metrics-app/browser --repo=https://github.com/scholarsportal/metrics-report.git"
   },
   "private": true,
   "dependencies": {
