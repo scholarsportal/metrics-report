@@ -376,6 +376,7 @@ export class PostsComponent {
   
     // Determine the starting point for the month loop
     let upperDate = this.endDate ? new Date(Date.parse(this.endDate + "-02")) : new Date();
+    upperDate.setDate(1);
     console.log("months", upperDate, this.startDate, this.endDate)
   
     // If today is in the first week of the month, move the starting date back by a month
@@ -410,7 +411,7 @@ export class PostsComponent {
     // Sort the months in reverse chronological order
     this.months.sort((a, b) => (a < b ? 1 : -1));
   }
-  
+
   
   // Helper method moved outside populateMonths for clarity
   monthAmount(s1: string, s2: string): number {
